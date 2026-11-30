@@ -130,7 +130,7 @@ $form = new Form($db);
 $token = newToken();
 $self = 'modelo111.php';
 
-print load_fiche_titre($langs->trans('MenuModelo111'), '', 'generic');
+print load_fiche_titre($langs->trans('MenuModelo111'), '', 'object_hacienda@ch-hacienda-111');
 
 // period selector
 print '<form method="get" action="'.$self.'" class="noborder">';

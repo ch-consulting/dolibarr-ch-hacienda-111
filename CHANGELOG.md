@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.3] - 2026-12-02
+
+### Changed
+- Titulo de pagina/menu descriptivo (para que sirve el modelo) + logo AEAT en la cabecera
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed
