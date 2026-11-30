@@ -76,7 +76,11 @@ if ($action == 'save' && $canGen) {
 			$doc->retenciones = $t['retenciones'];
 			$doc->resultado = $t['resultado'];
 			$doc->detail_json = json_encode(array('rows' => $r['rows'], 'manual' => isset($r['manual']) ? $r['manual'] : array(), 'boxes' => $r['boxes']));
-			$doc->saveDraft($doc->lines);
+			$manualLines = array();
+			foreach ((array) $doc->lines as $ln) {
+				$manualLines[] = is_object($ln) ? get_object_vars($ln) : (array) $ln;
+			}
+			$doc->saveDraft($manualLines);
 			setEventMessages($langs->trans('ChHacienda111Saved'), null, 'mesgs');
 			header('Location: modelo111.php?id='.$doc->id);
 			exit;

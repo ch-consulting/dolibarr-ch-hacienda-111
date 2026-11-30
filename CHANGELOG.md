@@ -17,3 +17,8 @@
 - Casillas 01/02/03/30, detalle por perceptor, declaraciones por trimestre con estado borrador→presentada
 - Export CSV, setup (contacto + telemetría opt-in)
 - Autorregistro `CH_FORM_111` para deep-links SSO del panel chgestor
+
+## [1.0.2] - 2026-11-30
+
+### Fixed
+- Edge-case fatal al re-guardar una declaración existente con líneas manuales (stdClass→array antes de saveDraft)
