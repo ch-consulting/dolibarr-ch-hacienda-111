@@ -41,15 +41,24 @@ class ChHacienda111Exporter
 		print "Periodo;".(int) $doc->year." T".(int) $doc->trimestre."\n\n";
 		print "CASILLAS\n";
 		print "casilla;concepto;valor\n";
-		print "01;Nº perceptores;".(isset($b['01']) ? (int) $b['01'] : 0)."\n";
-		print "02;Importe de las percepciones;".$num(isset($b['02']) ? $b['02'] : 0)."\n";
-		print "03;Retenciones practicadas;".$num(isset($b['03']) ? $b['03'] : 0)."\n";
+		print "01;Nº perceptores (trabajo);".(isset($b['01']) ? (int) $b['01'] : 0)."\n";
+		print "02;Percepciones trabajo;".$num(isset($b['02']) ? $b['02'] : 0)."\n";
+		print "03;Retenciones trabajo;".$num(isset($b['03']) ? $b['03'] : 0)."\n";
+		print "04;Nº perceptores (act. económicas);".(isset($b['04']) ? (int) $b['04'] : 0)."\n";
+		print "05;Percepciones act. económicas;".$num(isset($b['05']) ? $b['05'] : 0)."\n";
+		print "06;Retenciones act. económicas;".$num(isset($b['06']) ? $b['06'] : 0)."\n";
+		print "07;Nº perceptores (premios);".(isset($b['07']) ? (int) $b['07'] : 0)."\n";
+		print "08;Percepciones premios;".$num(isset($b['08']) ? $b['08'] : 0)."\n";
+		print "09;Retenciones premios;".$num(isset($b['09']) ? $b['09'] : 0)."\n";
+		print "13;Nº perceptores (arrendamientos);".(isset($b['13']) ? (int) $b['13'] : 0)."\n";
+		print "14;Percepciones arrendamientos;".$num(isset($b['14']) ? $b['14'] : 0)."\n";
+		print "15;Retenciones arrendamientos;".$num(isset($b['15']) ? $b['15'] : 0)."\n";
 		print "30;Resultado a ingresar;".$num(isset($b['30']) ? $b['30'] : 0)."\n\n";
 
 		print "DETALLE POR PERCEPTOR\n";
 		print "tipo;perceptor;concepto;base;retencion\n";
 		foreach (array_merge(isset($result['rows']) ? $result['rows'] : array(), isset($result['manual']) ? $result['manual'] : array()) as $r) {
-			print $r['tipo'].';'.str_replace(';', ',', $r['perceptor']).';'.str_replace(';', ',', (string) $r['concepto']).';'.$num($r['base']).';'.$num($r['retencion'])."\n";
+			print chCsvSafe($r['tipo']).';'.chCsvSafe(str_replace(';', ',', $r['perceptor'])).';'.chCsvSafe(str_replace(';', ',', (string) $r['concepto'])).';'.$num($r['base']).';'.$num($r['retencion'])."\n";
 		}
 		exit;
 	}

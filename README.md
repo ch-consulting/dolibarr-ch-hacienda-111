@@ -15,3 +15,11 @@ Generación del **Modelo 111** (retenciones e ingresos a cuenta IRPF — rendimi
 ## Flujo
 
 `Facturación → Impuestos → Modelo 111` → elige año + trimestre → Calcular → revisar detalle por perceptor → Guardar declaración → añade líneas manuales si hay → Marcar presentada → CSV.
+
+## Limitaciones fiscales
+
+- Las líneas manuales se reparten por tipo de rendimiento: trabajo → casillas 01/02/03, actividades económicas → 04/05/06, premios → 07/08/09, arrendamientos de inmuebles urbanos → 13/14/15. La casilla 30 es la suma de todas las retenciones.
+- Las nóminas (chnominas) siempre alimentan el grupo de trabajo (01-03).
+- Exporta un CSV resumen; el fichero de registro fijo de la AEAT es un hito posterior.
+- Solo nóminas validadas/pagadas (`status` 1-2).
+

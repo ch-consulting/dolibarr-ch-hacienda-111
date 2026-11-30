@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.1] - 2026-11-30
+
+### Fixed
+- `SUM(bruto)` duplicaba percepciones cuando una nómina tenía varias líneas 'Retención IRPF%' — ahora se pre-agregan por nómina
+- Las líneas manuales ya no van todas a las casillas 01-03: se reparten por tipo (trabajo 01-03, actividades económicas 04-06, premios 07-09, arrendamientos 13-15) y la casilla 30 suma todas las retenciones
+- Los totales guardados de la declaración cubren todos los grupos de casillas
+
+### Security
+- `CSRFCHECK_WITH_TOKEN` en modelo111.php; celdas CSV protegidas contra inyección de fórmulas
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

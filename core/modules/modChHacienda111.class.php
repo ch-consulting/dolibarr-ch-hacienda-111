@@ -28,7 +28,7 @@ class modChHacienda111 extends DolibarrModules
 		$this->descriptionlong = 'Agrega las retenciones IRPF de las nóminas del trimestre (módulo chnominas) más líneas manuales de profesionales/arrendamientos y genera el resumen del Modelo 111 listo para presentar.';
 		$this->editor_name = 'CH SANTANDER SOFTWARE FACTORY';
 		$this->editor_url = 'https://carlos-herrera.com';
-		$this->version = '1.0.0';
+		$this->version = '1.0.1';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'generic';
 

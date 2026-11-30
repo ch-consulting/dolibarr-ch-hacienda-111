@@ -7,6 +7,8 @@
  * (at your option) any later version.
  */
 
+define('CSRFCHECK_WITH_TOKEN', '1');
+
 if (!defined('DOL_DOCUMENT_ROOT') && !empty($_SERVER['CONTEXT_DOCUMENT_ROOT'])) {
 	@include $_SERVER['CONTEXT_DOCUMENT_ROOT'].'/main.inc.php';
 }
@@ -55,11 +57,12 @@ if ($action == 'save' && $canGen) {
 	$doc->trimestre = $trimestre;
 	$r = $calc->calculate($year, $trimestre);
 	if (!empty($r['boxes'])) {
-		$doc->n_perceptores = $r['boxes']['01'];
-		$doc->percepciones = $r['boxes']['02'];
-		$doc->retenciones = $r['boxes']['03'];
-		$doc->resultado = $r['boxes']['30'];
-		$doc->detail_json = json_encode($r['rows']);
+		$t = isset($r['totals']) ? $r['totals'] : array('n_perceptores' => $r['boxes']['01'], 'percepciones' => $r['boxes']['02'], 'retenciones' => $r['boxes']['03'], 'resultado' => $r['boxes']['30']);
+		$doc->n_perceptores = $t['n_perceptores'];
+		$doc->percepciones = $t['percepciones'];
+		$doc->retenciones = $t['retenciones'];
+		$doc->resultado = $t['resultado'];
+		$doc->detail_json = json_encode(array('rows' => $r['rows'], 'manual' => isset($r['manual']) ? $r['manual'] : array(), 'boxes' => $r['boxes']));
 		$docId = $doc->create($user);
 		if ($docId > 0) {
 			$doc->saveDraft(array());
@@ -68,11 +71,11 @@ if ($action == 'save' && $canGen) {
 			exit;
 		}
 		if ($doc->fetchByPeriod($year, $trimestre) > 0) {
-			$doc->n_perceptores = $r['boxes']['01'];
-			$doc->percepciones = $r['boxes']['02'];
-			$doc->retenciones = $r['boxes']['03'];
-			$doc->resultado = $r['boxes']['30'];
-			$doc->detail_json = json_encode($r['rows']);
+			$doc->n_perceptores = $t['n_perceptores'];
+			$doc->percepciones = $t['percepciones'];
+			$doc->retenciones = $t['retenciones'];
+			$doc->resultado = $t['resultado'];
+			$doc->detail_json = json_encode(array('rows' => $r['rows'], 'manual' => isset($r['manual']) ? $r['manual'] : array(), 'boxes' => $r['boxes']));
 			$doc->saveDraft($doc->lines);
 			setEventMessages($langs->trans('ChHacienda111Saved'), null, 'mesgs');
 			header('Location: modelo111.php?id='.$doc->id);
@@ -147,11 +150,21 @@ $boxLabels = array(
 	'01' => $langs->trans('ChHacienda111Box01'),
 	'02' => $langs->trans('ChHacienda111Box02'),
 	'03' => $langs->trans('ChHacienda111Box03'),
+	'04' => $langs->trans('ChHacienda111Box04'),
+	'05' => $langs->trans('ChHacienda111Box05'),
+	'06' => $langs->trans('ChHacienda111Box06'),
+	'07' => $langs->trans('ChHacienda111Box07'),
+	'08' => $langs->trans('ChHacienda111Box08'),
+	'09' => $langs->trans('ChHacienda111Box09'),
+	'13' => $langs->trans('ChHacienda111Box13'),
+	'14' => $langs->trans('ChHacienda111Box14'),
+	'15' => $langs->trans('ChHacienda111Box15'),
 	'30' => $langs->trans('ChHacienda111Box30'),
 );
+$countBoxes = array('01' => 1, '04' => 1, '07' => 1, '13' => 1);
 foreach ($boxLabels as $k => $lbl) {
 	$v = isset($result['boxes'][$k]) ? $result['boxes'][$k] : 0;
-	print '<tr class="oddeven"><td><b>'.$k.'</b></td><td>'.$lbl.'</td><td class="right">'.($k == '01' ? (int) $v : price($v).' €').'</td></tr>';
+	print '<tr class="oddeven"><td><b>'.$k.'</b></td><td>'.$lbl.'</td><td class="right">'.(isset($countBoxes[$k]) ? (int) $v : price($v).' €').'</td></tr>';
 }
 print '</table>';
 

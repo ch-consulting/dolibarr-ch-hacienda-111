@@ -14,6 +14,21 @@
  */
 
 /**
+ * Escape a CSV cell against spreadsheet formula injection: prefix a
+ * single quote when the value starts (after spaces/tabs) with = + - @.
+ *
+ * @param mixed $s Cell value
+ * @return string
+ */
+if (!function_exists('chCsvSafe')) {
+	function chCsvSafe($s)
+	{
+		$s = (string) $s;
+		return preg_match('/^[\t ]*[=+\-@]/', $s) ? "'".$s : $s;
+	}
+}
+
+/**
  * Prepare admin pages head (tabs)
  *
  * @return array
